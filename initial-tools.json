@@ -1,0 +1,82 @@
+[
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "category": "AI Chat",
+    "description": "An AI assistant for writing, brainstorming, learning and problem-solving.",
+    "websiteUrl": "https://chatgpt.com",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "category": "AI Chat",
+    "description": "Google's AI assistant for research, writing and multimodal tasks.",
+    "websiteUrl": "https://gemini.google.com",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "category": "AI Chat",
+    "description": "An AI assistant for analysis, writing and working with documents.",
+    "websiteUrl": "https://claude.ai",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "category": "AI Chat",
+    "description": "An answer engine for web research with cited sources.",
+    "websiteUrl": "https://www.perplexity.ai",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "midjourney",
+    "name": "Midjourney",
+    "category": "AI Image",
+    "description": "An AI image generation platform.",
+    "websiteUrl": "https://www.midjourney.com",
+    "pricing": "Paid",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "adobe-firefly",
+    "name": "Adobe Firefly",
+    "category": "AI Image",
+    "description": "Generative AI tools for creative workflows.",
+    "websiteUrl": "https://firefly.adobe.com",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "category": "AI Video",
+    "description": "AI-powered video creation and editing tools.",
+    "websiteUrl": "https://runwayml.com",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "category": "AI Coding",
+    "description": "An AI-powered code editor for software development.",
+    "websiteUrl": "https://www.cursor.com",
+    "pricing": "Freemium",
+    "featured": true,
+    "status": "published"
+  }
+]

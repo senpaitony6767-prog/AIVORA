@@ -1,0 +1,3 @@
+import {auth,configured} from "./firebase.js";import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+document.getElementById("logoutBtn")?.addEventListener("click",()=>configured&&signOut(auth).then(()=>location.href="index.html"));
+if(configured)onAuthStateChanged(auth,u=>{if(!u){location.href="login.html";return;}const w=document.getElementById("welcome");if(w)w.textContent=`Welcome, ${u.displayName||u.email}.`;const p=document.getElementById("profileInfo");if(p)p.textContent=`${u.displayName||"AIVORA user"} · ${u.email}`;});else{const w=document.getElementById("welcome");if(w)w.textContent="Configure Firebase to activate your account dashboard."; }

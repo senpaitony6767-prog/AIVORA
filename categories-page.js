@@ -1,0 +1,1 @@
+import {categories} from "./data.js";const el=document.getElementById("categoryGrid");el.innerHTML=categories.map(([n,i,d])=>`<a class="category-card" href="tools.html?category=${encodeURIComponent(n)}"><div class="category-icon">${i}</div><b>${n}</b><small>${d}</small></a>`).join("");

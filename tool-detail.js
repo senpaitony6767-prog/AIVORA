@@ -1,0 +1,3 @@
+import {getTools,escapeHTML} from "./data.js";
+const id=new URLSearchParams(location.search).get("id");const t=(await getTools()).find(x=>x.id===id);const el=document.getElementById("toolDetail");
+el.innerHTML=t?`<div class="detail-panel"><div class="tool-meta"><span class="pill">${escapeHTML(t.category)}</span><span class="pill cyan">${escapeHTML(t.pricing)}</span></div><h1>${escapeHTML(t.name)}</h1><p>${escapeHTML(t.description)}</p><a class="btn btn-primary" href="${escapeHTML(t.websiteUrl)}" target="_blank" rel="noopener noreferrer">Visit official website ↗</a><p class="muted">Pricing and features may change. Confirm details with the provider.</p></div>`:'<div class="empty">Tool not found. <a href="tools.html">Browse all tools</a>.</div>';

@@ -1,0 +1,13 @@
+import { getTools,categories,toolCard } from "./data.js";
+import { auth,configured } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+document.getElementById("year")?.append(new Date().getFullYear());
+document.getElementById("menuToggle")?.addEventListener("click",()=>document.getElementById("mainNav")?.classList.toggle("open"));
+const cg=document.getElementById("categoryGrid");
+if(cg) cg.innerHTML=categories.map(([n,i,d])=>`<a class="category-card" href="tools.html?category=${encodeURIComponent(n)}"><div class="category-icon">${i}</div><b>${n}</b><small>${d}</small></a>`).join("");
+const tools=await getTools();
+const featured=document.getElementById("featuredTools");
+if(featured) featured.innerHTML=tools.filter(t=>t.featured).slice(0,6).map(toolCard).join("");
+document.getElementById("heroSearch")?.addEventListener("submit",e=>{e.preventDefault();location.href="tools.html?q="+encodeURIComponent(document.getElementById("heroQuery").value)});
+if(configured) onAuthStateChanged(auth,u=>{const n=document.getElementById("authNav");if(n&&u)n.innerHTML=`<a class="btn btn-ghost" href="dashboard.html">Dashboard</a>`;});
+document.addEventListener("click",async e=>{const b=e.target.closest(".favorite-btn");if(!b)return;location.href="login.html?next=favorites";});

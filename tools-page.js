@@ -1,0 +1,6 @@
+import {getTools,categories,toolCard} from "./data.js";
+const search=document.getElementById("toolSearch"),cat=document.getElementById("categoryFilter"),price=document.getElementById("pricingFilter"),sort=document.getElementById("sortFilter");
+cat.innerHTML+=[...new Set(categories.map(c=>c[0]))].map(c=>`<option>${c}</option>`).join("");
+const all=await getTools();const params=new URLSearchParams(location.search);search.value=params.get("q")||"";cat.value=params.get("category")||"";
+function render(){let list=all.filter(t=>(!search.value||`${t.name} ${t.description}`.toLowerCase().includes(search.value.toLowerCase()))&&(!cat.value||t.category===cat.value)&&(!price.value||t.pricing===price.value));if(sort.value==="name")list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>Number(b.featured)-Number(a.featured));document.getElementById("resultCount").textContent=`${list.length} tools found`;document.getElementById("allTools").innerHTML=list.length?list.map(toolCard).join(""):'<div class="empty">No tools match those filters.</div>';}
+[search,cat,price,sort].forEach(x=>x.addEventListener("input",render));render();

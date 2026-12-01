@@ -1,0 +1,32 @@
+AIVORA — Firebase setup
+=======================
+
+Firebase Web App config
+- Already added in js/firebase-config.js for project aivora-5cc11.
+- This web config is intended for browser use. Do not add service-account JSON,
+  private keys, or passwords to this website.
+
+Authentication
+1. Firebase Console > Build > Authentication > Sign-in method.
+2. Enable Email/Password.
+3. In Authentication > Settings > Authorized domains, make sure your Netlify
+   site domain is listed (add it if it is missing).
+
+Firestore security rules
+1. Firebase Console > Build > Firestore Database > Rules.
+2. Replace the editor contents with the contents of firestore.rules in this
+   project, then click Publish.
+3. Do not switch the database to open/test rules for deployment.
+
+Admin access
+- Admin pages require a trusted Firebase Authentication custom claim:
+  request.auth.token.admin == true.
+- Do not set an admin flag from browser JavaScript or by editing a user document.
+- A trusted server/admin process must assign custom claims. The starter package
+  does not include a privileged admin provisioning server.
+
+Important scope
+- This is an integrated starter project, not a finished 500+ tool catalogue.
+- Paid subscriptions/payment processing are not activated by this Firebase config.
+- Before public launch, test signup, email verification, login, password reset,
+  Firestore reads, and Firestore rules on your Netlify domain.
