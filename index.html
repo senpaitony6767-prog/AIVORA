@@ -1,1 +1,92 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — AIVORA</title><link rel="stylesheet" href="../css/style.css"></head><body><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">A</span>AIVORA Admin</a><a href="../dashboard.html">Dashboard</a></header><main class="wrap page-main"><div class="eyebrow">RESTRICTED AREA</div><h1 class="page-title">Admin console</h1><p id="adminStatus" class="muted">Checking permissions…</p><section id="adminPanel" hidden><div class="admin-form"><h2>Add a tool</h2><form id="addToolForm"><label>Tool name<input id="toolName" required></label><label>Official URL<input id="toolUrl" type="url" placeholder="https://" required></label><label>Category<input id="toolCategory" required></label><label>Pricing<select id="toolPricing"><option>Free</option><option>Freemium</option><option>Paid</option></select></label><label>Description<textarea id="toolDescription" required maxlength="400"></textarea></label><button class="btn btn-primary">Add tool</button><p id="adminMessage" class="form-message"></p></form></div><h2>Recent tools</h2><div id="adminTools"></div></section></main><script type="module" src="../js/admin.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="AIVORA — discover the AI tools that move your ideas forward.">
+  <title>AIVORA — Your AI universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="AIVORA home"><span class="brand-mark">A</span><span>AIVORA<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a class="active" href="index.html">Discover</a>
+      <a href="tools.html">AI tools</a>
+      <a href="prompts.html">Prompts</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="nav-actions" id="authNav">
+      <a class="btn btn-ghost" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="signup.html">Get started <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy-block">
+        <div class="eyebrow"><span class="live-dot"></span> THE AI TOOL UNIVERSE</div>
+        <h1>One hub.<br><span class="gradient-text">Infinite ideas.</span></h1>
+        <p class="hero-copy">Meet the tools shaping what’s next. Explore AI for creating, building, learning and getting more done.</p>
+        <form class="searchbar" id="heroSearch">
+          <span class="search-icon">⌕</span>
+          <input id="heroQuery" type="search" placeholder="Search AI tools, categories..." aria-label="Search AI tools">
+          <button class="btn btn-primary" type="submit">Explore <span>↗</span></button>
+        </form>
+        <div class="hero-tags"><span>Trending:</span><a href="tools.html?category=AI%20Chat">AI chat</a><a href="tools.html?category=AI%20Image">Image generators</a><a href="tools.html?category=AI%20Coding">Coding copilots</a></div>
+        <div class="hero-proof"><div class="proof-avatars"><i>A</i><i>✦</i><i>⌘</i></div><span><b>Curated discovery</b><small>Find your next favourite AI tool</small></span></div>
+      </div>
+
+      <div class="hero-visual" aria-label="AIVORA AI discovery preview">
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <div class="visual-core"><span class="core-spark">✦</span><strong>AI</strong><small>UNIVERSE</small></div>
+        <div class="float-card float-card-top"><span class="float-icon violet">✧</span><span><b>Create</b><small>Images & video</small></span><em>↗</em></div>
+        <div class="float-card float-card-left"><span class="float-icon mint">⌘</span><span><b>Build</b><small>Code & products</small></span><em>↗</em></div>
+        <div class="float-card float-card-right"><span class="float-icon orange">◈</span><span><b>Discover</b><small>Ideas & insights</small></span><em>↗</em></div>
+        <div class="visual-caption"><span class="caption-line"></span> YOUR CREATIVE EDGE STARTS HERE</div>
+      </div>
+    </section>
+
+    <section class="stats-strip wrap">
+      <div><strong>01</strong><span>Discover smarter</span></div><div><strong>02</strong><span>Create without limits</span></div><div><strong>03</strong><span>Build what’s next</span></div><div class="stats-note">A better starting point<br>for every big idea.</div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-heading">
+        <div><div class="eyebrow">FIND YOUR FLOW</div><h2>Explore by <span class="gradient-text">category</span></h2><p class="section-subtitle">A shortcut to the right tool for whatever you’re making.</p></div>
+        <a class="text-link" href="categories.html">All categories <span>↗</span></a>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="featured-section">
+      <div class="wrap section">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE GOOD STUFF</div><h2>Tools worth <span class="gradient-text">knowing.</span></h2><p class="section-subtitle">A few places to start exploring.</p></div>
+          <a class="text-link" href="tools.html">Explore all tools <span>↗</span></a>
+        </div>
+        <div class="tool-grid" id="featuredTools"></div>
+      </div>
+    </section>
+
+    <section class="wrap cta-band">
+      <div class="cta-orb">✦</div>
+      <div><div class="eyebrow">MAKE IT YOURS</div><h2>Your AI toolkit,<br><span class="gradient-text">all in one place.</span></h2><p>Save useful discoveries and build a collection that works the way you do.</p></div>
+      <a class="btn btn-light" href="signup.html">Create your free account <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">A</span><span>AIVORA<span class="brand-dot">.</span></span></a>
+    <span>Explore the possible.</span>
+    <span>© <span id="year"></span> AIVORA</span>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+          </html>
